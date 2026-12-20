@@ -1,0 +1,106 @@
+// Tests for red button state logic (from reactions.js + state.js)
+// We test the pure state-tracking parts; DOM/narrator are stubbed.
+import { describe, it, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const __dir = dirname(fileURLToPath(import.meta.url));
+
+// ---- minimal stubs ----
+global.document = {
+  getElementById: () => ({ textContent: '', classList: { add: () => {}, remove: () => {} } }),
+};
+global.requestAnimationFrame = (fn) => fn();
+global.showGameOver = (type, score) => { global._lastGameOver = { type, score }; };
+
+// Minimal G state (mirrors state.js relevant fields)
+function makeG() {
+  return {
+    phase: 'playing',
+    redPresses: 0,
+    cageOpens: 0,
+    inPunishmentPause: false,
+    cageOpen: false,
+    score: 0,
+    timers: [],
+    waitingFor: null,
+  };
+}
+global.clearTimers = () => { global.G.timers = []; global.G.waitingFor = null; };
+global.G = makeG();
+
+// Minimal Sfx stub
+global.Sfx = { alarm: () => {}, bigPress: () => {} };
+global.setTimeout = (fn, ms) => { return 0; };
+global.clearTimeout = () => {};
+global.clearInterval = () => {};
+
+// Minimal Narrator stub
+global.Narrator = {
+  sayKey: async () => {},
+  say:    async () => {},
+  clear:  () => {},
+};
+
+// Load reactions.js
+const src = readFileSync(join(__dir, '../src/js/reactions.js'), 'utf8');
+// strip the IIFE assignment and export Reactions
+const modSrc = src.replace('const Reactions', 'export const Reactions') + '\nexport default Reactions;';
+const dataUri = 'data:text/javascript;base64,' + Buffer.from(modSrc).toString('base64');
+const { Reactions } = await import(dataUri);
+
+// ---- tests ----
+describe('Red button state', () => {
+  beforeEach(() => {
+    global.G = makeG();
+    global._lastGameOver = null;
+  });
+
+  it('initial state has 0 red presses', () => {
+    assert.equal(G.redPresses, 0);
+  });
+
+  it('first press increments G.redPresses to 1', async () => {
+    // Stub punishment pause to resolve immediately via timeout
+    global.G.waitingFor = null;
+    // Override _punishmentPause indirectly: set waitingFor resolver to fire timeout
+    const origSTO = global.setTimeout;
+    global.setTimeout = (fn, ms) => { fn(); return 0; };
+    await Reactions.onRedPressed();
+    global.setTimeout = origSTO;
+    assert.equal(G.redPresses, 1);
+  });
+
+  it('cage opens do not increment redPresses', async () => {
+    await Reactions.onCageTouched();
+    assert.equal(G.redPresses, 0);
+    assert.equal(G.cageOpens, 1);
+  });
+
+  it('cage open increments cageOpens', async () => {
+    await Reactions.onCageTouched();
+    await Reactions.onCageTouched();
+    assert.equal(G.cageOpens, 2);
+  });
+
+  it('after 2 presses, game over is triggered', async () => {
+    G.redPresses = 1; // simulate 1 press already counted
+    await Reactions.onRedPressed();
+    assert.equal(global._lastGameOver?.type, 'IRREDEEMABLE');
+  });
+
+  it('disable() prevents reactions', async () => {
+    Reactions.disable();
+    await Reactions.onRedPressed();
+    assert.equal(G.redPresses, 0);
+    Reactions.enable();
+  });
+
+  it('no reaction when phase is not playing', async () => {
+    G.phase = 'title';
+    await Reactions.onRedPressed();
+    assert.equal(G.redPresses, 0);
+  });
+});

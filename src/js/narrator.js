@@ -54,10 +54,27 @@ const Narrator = (() => {
     }
   }
 
+  /**
+   * Say a phrase looked up from the Phrases pool.
+   * Falls back to the key string if Phrases is not loaded.
+   * @param {string} key - dot-notation phrase key
+   * @param {number} [pause=800]
+   * @param {boolean} [instruction=false]
+   */
+  async function sayKey(key, pause, instruction) {
+    const text = (typeof Phrases !== 'undefined') ? Phrases.get(key) : key;
+    await say(text, pause, instruction);
+  }
+
   function clear() {
     el.innerHTML = '';
     hide();
   }
 
-  return { init, say, sayLines, clear, show, hide };
+  /** Skip the current typewriter animation to end immediately. */
+  function skip() {
+    skipRequested = true;
+  }
+
+  return { init, say, sayKey, sayLines, clear, show, hide, skip };
 })();

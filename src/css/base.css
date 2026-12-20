@@ -37,3 +37,14 @@ button {
 }
 
 button:active { transform: scale(0.95); }
+
+/* Progressive reveal transitions */
+.control-group-container {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.control-group-container.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}

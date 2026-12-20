@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Dark panel background -->
+  <rect width="32" height="32" rx="4" fill="#0a0a0a"/>
+
+  <!-- Safety cage ring (subtle amber) -->
+  <circle cx="16" cy="16" r="13" fill="none" stroke="#4a3000" stroke-width="1.5"/>
+
+  <!-- Button outer shadow / base -->
+  <circle cx="16" cy="17" r="10" fill="#1a0000"/>
+
+  <!-- Button base (dark red) -->
+  <circle cx="16" cy="16" r="10" fill="#5c0000"/>
+
+  <!-- Button main face -->
+  <circle cx="16" cy="16" r="9" fill="#cc1111"/>
+
+  <!-- Dome highlight (top-left sheen) -->
+  <ellipse cx="13" cy="13" rx="4" ry="3" fill="rgba(255,255,255,0.18)" transform="rotate(-20,13,13)"/>
+
+  <!-- Center light (armed indicator) -->
+  <circle cx="16" cy="16" r="2.5" fill="#ff4444" opacity="0.9"/>
+  <circle cx="16" cy="16" r="1.2" fill="#ffaaaa" opacity="0.8"/>
+</svg>

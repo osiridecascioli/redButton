@@ -7,7 +7,7 @@ const Controls = (() => {
     G.switches[id] = on;
     on ? Sfx.switchOn() : Sfx.switchOff();
     addAction('switch:' + id + ':' + (on ? 'on' : 'off'));
-    checkAction('switch:' + id);
+    checkAction('switch:' + id + ':' + (on ? 'on' : 'off'));
   }
 
   function onColorBtn(color, el) {
@@ -68,7 +68,6 @@ const Controls = (() => {
 
   function onRedButton() {
     G.redPressCount++;
-    Sfx.bigPress();
     addAction('red:press:' + G.redPressCount);
     checkAction('red:press');
     // Direct resolver for rebel path (always listening)

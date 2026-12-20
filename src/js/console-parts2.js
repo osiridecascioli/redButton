@@ -1,7 +1,7 @@
 // More console part builders: lever, dial, red button
 
 function buildLever() {
-  const area = document.getElementById('lever-area');
+  const area = document.querySelector('[data-control-group="lever"]');
   area.innerHTML = `
     <div class="control-label">THROTTLE</div>
     <div id="lever-track">
@@ -40,7 +40,7 @@ function buildLever() {
 }
 
 function buildDial() {
-  const area = document.getElementById('dial-area');
+  const area = document.querySelector('[data-control-group="dial"]');
   area.innerHTML = `
     <div class="control-label">FREQUENCY</div>
     <div id="dial">
@@ -51,7 +51,7 @@ function buildDial() {
 }
 
 function buildRedButton() {
-  const area = document.getElementById('red-button-area');
+  const area = document.querySelector('[data-control-group="red-button"]');
   area.innerHTML = `
     <div id="red-button-cage" class="closed">
       <div id="cage-lid">⚠ SAFETY COVER</div>

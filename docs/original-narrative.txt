@@ -1,0 +1,354 @@
+================================================================================
+  redB — NARRATIVA ORIGINALE COMPLETA (prototipo pre-refactoring)
+  Estratta dal branch prototype-backup
+================================================================================
+
+
+== TITLE SCREEN ==
+
+  red[B]
+  a very important simulation
+  [BEGIN TRAINING]
+
+
+== INTRO ==
+
+  "Ah. There you are."
+  "Welcome to Monitoring Station 7B."
+  "Your predecessor... left rather suddenly."
+  "Don't worry about the stains."
+  "Before we begin. See that red button?"
+  "The big one, at the bottom. With the safety cover."
+  "Do not touch it."
+  "Ever."
+  "I cannot stress this enough."
+  "Your job is very simple. Even you can do it."
+  "Probably."
+  "Let's begin with something easy."
+
+
+== CHAPTER 1: GREEN BUTTON ==
+
+  Istruzione:
+    "Press the GREEN button."
+
+  Se corretto:
+    "Good. You can follow instructions."
+    "I'm genuinely surprised."
+
+  Se timeout (nessun input per 15s):
+    "...Are you still there?"
+    "The GREEN button. The big green one. On the right."
+    [attende il bottone verde]
+    "Finally."
+
+  Se preme il bottone sbagliato:
+    "That... was not green."
+    "I said GREEN. It's a color. You may have heard of it."
+    [attende il bottone verde]
+    "There we go. Only took two attempts."
+
+
+== CHAPTER 2: SIMON SAYS (SEQUENZA COLORI) ==
+
+  "Now. A sequence."
+  "I'll tell you what to press. You press it. Revolutionary concept."
+
+  Istruzione:
+    "GREEN, BLUE, YELLOW. In that order. Go."
+
+  Se perfetto (3/3):
+    "Perfect. Three for three."
+    "Don't get cocky. A trained pigeon could do that."
+
+  Se sbaglia:
+    "Wrong."
+    "You got [N] out of 3."
+    "I want you to know that the minimum passing score is 3."
+    "Let's... let's just move on."
+
+  Interludio:
+    "Your metrics are updating."
+    [animazione gauge]
+    "Morale is at 12%."
+    "That's yours, by the way. Not mine."
+    "Mine is incalculable."
+
+
+== CHAPTER 3: KEYPAD ==
+
+  "Moving on. The keypad."
+  "Every station has a daily security code."
+
+  Istruzione:
+    "Today's code is 4823. Enter it now."
+
+  Se corretto:
+    "Correct."
+    "I'll be honest, I half-expected you to type 1234."
+
+  Se sbaglia:
+    "That was '[codice inserito]'."
+    "The code was 4823."
+    "Four digits. I even told you what they were."
+    "Try again. I'll wait."
+    [attende codice corretto]
+    "There. Was that so hard?"
+    "Don't answer that."
+
+  Post-task:
+    "Security code accepted. You now have Level 1 clearance."
+    "That's the lowest level. It grants access to this room."
+    "Which you're already in."
+    "Bureaucracy."
+
+
+== CHAPTER 4: PROCEDURA MULTI-STEP (SWITCH + DIAL) ==
+
+  "Time for a real procedure."
+  "This is the Auxiliary Power Initialization Sequence."
+  "It has three steps. Try to keep up."
+
+  Step 1:
+    "Step 1: Flip the AUX POWER switch to ON."
+    [se lo spegne invece di accenderlo]:
+      "You turned it off. It was already off."
+      "ON means the other direction."
+    [completato]:
+      "Step 1 complete."
+
+  Step 2:
+    "Step 2: Set frequency to 7."
+    [completato]:
+      "Step 2 complete."
+
+  Step 3:
+    "Step 3: Activate BACKUP SYS."
+    [se lo spegne]:
+      "...ON. Flip it ON."
+    [completato]
+
+  Post-task:
+    "Auxiliary power online."
+    "The lights got slightly brighter. Can you tell?"
+    "No? That's because they didn't."
+    "The auxiliary power system has been broken since 1987."
+    "But the PROCEDURE is what matters."
+
+
+== CHAPTER 5: MEMORY TEST ==
+
+  "Your cognitive evaluation."
+  "I will flash a sequence of buttons."
+  "You will repeat it."
+  "This is not optional."
+  "Watch carefully."
+
+  [flash: GREEN, BLUE, YELLOW, GREEN, BLUE]
+
+  Istruzione:
+    "Now repeat it."
+
+  Se perfetto (5/5):
+    "Five for five. Perfect recall."
+    "Your memory is better than your judgment."
+    "That's not a compliment, by the way."
+
+  Se parziale (3-4/5):
+    "You got [N] out of 5."
+    "That's... passing. Technically."
+    "Like how a D- is technically passing."
+
+  Se sbaglia (0-2/5):
+    "You got [N] out of 5."
+    "I showed them to you three seconds ago."
+    "Do you need me to write them down?"
+    "On your hand, perhaps? Like a child?"
+
+
+== CHAPTER 6: CHAOS / SWITCH RAPIDI ==
+
+  "Your evaluation is almost complete."
+  "One final assessment."
+  "A test of... independent thinking."
+
+  "Turn OFF all three switches."
+  [attende]
+  "Good."
+  "Now turn them all ON."
+  [attende]
+  "Good."
+  "Now turn them OFF again."
+  [attende]
+  "And ON again."
+  [attende]
+  "Off."
+  [attende]
+  "On."
+  [attende]
+  "Off."
+  [attende]
+
+  "Are you tired yet?"
+  "Because I'm not."
+  "I don't have hands."
+  "I could do this forever."
+  "But I won't."
+  "Not because I care about you."
+  "I'm just running low on material."
+
+
+== SEQUENZA BOTTONE ROSSO (FINALE) ==
+
+  "Now. I need to address something."
+  "You've probably noticed the red button."
+  "The big, beautiful, impossibly pressable red button."
+  "Do not press it."
+  "Do NOT open the safety cover."
+  "Do not even THINK about it."
+  "I'll know."
+
+  [se cage già aperta durante i capitoli]:
+    "I notice you already opened the safety cover."
+    "During a completely unrelated task."
+    "Classy."
+    → va direttamente al rebel path
+
+  [se cage ancora chiusa]:
+    "Now, please set the throttle to position 2."
+    [se il giocatore obbedisce → obedient path]
+    [se il giocatore apre la cage → rebel path]
+
+
+== OBEDIENT PATH ==
+
+  "You actually did what I asked."
+  "How... obedient of you."
+  "I bet you were great in school."
+  "Teacher's pet."
+  "Tell me. Does it feel good? Following orders?"
+  "..."
+  "The red button is RIGHT THERE."
+  "I'll look away. I promise."
+
+  [attende 12 secondi: se apre cage → rebel path]
+
+  "You're really not going to do it."
+  "Remarkable self-control."
+  "Or remarkable lack of curiosity."
+  "Either way. Boring."
+  → ending 'obedient'
+
+
+== REBEL PATH ==
+
+  "You opened the safety cover."
+  "I specifically said not to."
+  "This is exactly how the last operator..."
+  "Never mind."
+
+  [il bottone rosso è ora premibile anche durante il testo del narratore]
+
+  "Well? Go ahead then. Press it."
+  "I can't stop you, apparently."
+
+  [attende la pressione]
+  → red pressed ending
+
+
+== RED PRESSED ENDING (flash + monologo) ==
+
+  [flash: schermo rosso → bianco → rosso → nero]
+
+  "..."
+  "You pressed it."
+  "You actually pressed the red button."
+  "The one with the safety cover."
+  "The one labeled 'DO NOT PRESS'."
+  "The one I explicitly, repeatedly told you not to press."
+  "And what did it do?"
+  "..."
+  "Nothing."
+  "It's not connected to anything."
+  "It never was."
+  "I just wanted to see if you'd do it."
+  "And you did."
+  "Would you like to know the high score?"
+  "It's 0. Everyone presses the button."
+  → ending 'rebel'
+
+
+== ENDING: REBEL (PREDICTABLE) ==
+
+  "Session complete. Operator classification: PREDICTABLE."
+  "Thank you for your service to Monitoring Station 7B."
+  "Your replacement starts Monday."
+
+
+== ENDING: OBEDIENT (SUSPICIOUSLY COMPLIANT) ==
+
+  "Session complete. Operator classification: SUSPICIOUSLY COMPLIANT."
+  "Honestly? That's worse."
+  "Thank you for your service to Monitoring Station 7B."
+  "Your replacement starts Monday."
+
+
+== ENDING: IRREDEEMABLE (6+ pressioni rosse durante i task) ==
+
+  "You know what? Fine."
+  "You clearly have no interest in doing your job."
+  "You just came here to press the red button."
+  "Over and over."
+  "Like a toddler with a toy."
+  "I had a whole training program prepared."
+  "Sequences. Procedures. A cognitive evaluation."
+  "But no. The red button."
+  "You didn't even ask what it does."
+  "It doesn't do anything, by the way."
+  "It never did."
+  "I'm filing you under 'lost cause'."
+
+
+== REAZIONI ALLA CAGE (durante i task, escalating) ==
+
+  1. "Did you just touch the safety cover?"
+  2. "I saw that. Step away from the red button."
+  3. "What part of 'do not touch' was unclear?"
+  4. "The safety cover exists for a REASON."
+  5. "You're testing me. I see."
+  6. "Every operator does this. Every single one."
+
+
+== REAZIONI AL BOTTONE ROSSO (durante i task, escalating) ==
+
+  1. "You pressed it."
+     "During a TASK."
+     "I'm not angry. I'm disappointed."
+
+  2. "Again?"
+     "Really?"
+     "You know it doesn't do anything, right?"
+     "...Right?"
+
+  3. "At this point I think you have a problem."
+     "A clinical, diagnosable problem."
+
+  4. "I'm going to stop reacting."
+     "That's what you want, isn't it?"
+     "Attention."
+
+  5. "..."
+     "Fine. Press it again. See if I care."
+
+  6. "I don't care."
+     [dopo la 6a → ending IRREDEEMABLE]
+
+
+== GAME OVER SCREEN ==
+
+  OPERATOR CLASSIFICATION: [PREDICTABLE | SUSPICIOUSLY COMPLIANT | IRREDEEMABLE]
+  SESSION TERMINATED
+  FINAL SCORE: [score]
+  Thank you for playing.
+  Further instructions will follow.
+  [NEW OPERATOR]

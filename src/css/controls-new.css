@@ -1,0 +1,198 @@
+/* New controls: flip switches, LEDs, rotary selector */
+
+/* ---- Flip switches ---- */
+#flip-switches-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.flip-switch-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.flip-cover {
+  width: 32px;
+  height: 16px;
+  background: #333;
+  border: 1px solid #555;
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  transform-origin: bottom center;
+  transform: rotateX(0deg);
+  transition: transform 0.2s;
+  user-select: none;
+}
+.flip-cover.open {
+  transform: rotateX(-120deg);
+  opacity: 0.5;
+}
+.flip-cover::after {
+  content: '▲';
+  font-size: 8px;
+  color: #888;
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.flip-toggle {
+  width: 12px;
+  height: 28px;
+  background: #aaa;
+  border: 1px solid #666;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s;
+}
+.flip-toggle.on { transform: translateY(-6px); background: #d4a844; }
+.flip-toggle.blocked { opacity: 0.4; cursor: default; }
+.flip-label { font-size: 9px; color: #888; letter-spacing: 1px; }
+
+/* ---- Throttle slider ---- */
+#throttle-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+#throttle-track {
+  width: 20px;
+  height: 100px;
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+}
+#throttle-handle {
+  width: 32px;
+  height: 16px;
+  background: linear-gradient(90deg, #666, #999, #666);
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  position: absolute;
+  left: -6px;
+  bottom: 5px;
+  cursor: grab;
+  transition: background 0.1s;
+}
+#throttle-handle:active { cursor: grabbing; }
+#throttle-value { font-size: 11px; color: #0f0; min-width: 32px; text-align: center; }
+
+/* ---- Frequency selector ---- */
+#freq-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+#freq-display {
+  background: #001100;
+  color: #00cc00;
+  font-family: monospace;
+  font-size: 16px;
+  padding: 4px 8px;
+  border: 1px solid #005500;
+  border-radius: 2px;
+  letter-spacing: 2px;
+  min-width: 70px;
+  text-align: center;
+}
+.freq-knobs { display: flex; gap: 10px; }
+.freq-knob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.freq-knob-btn {
+  width: 22px;
+  height: 22px;
+  background: #333;
+  border: 1px solid #555;
+  border-radius: 50%;
+  color: #aaa;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+.freq-knob-btn:hover { background: #444; }
+.freq-knob-label { font-size: 8px; color: #666; }
+
+/* ---- LED row ---- */
+#leds-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.led-row { display: flex; gap: 8px; }
+.led-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.led-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  cursor: pointer;
+  transition: background 0.1s, box-shadow 0.1s;
+}
+.led-dot.on { background: #00ff44; box-shadow: 0 0 6px #00ff44; }
+.led-dot-label { font-size: 8px; color: #666; }
+
+/* ---- Rotary selector ---- */
+#rotary-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+#rotary-container {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+#rotary-knob {
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle at 35% 35%, #666, #222);
+  border: 2px solid #555;
+  border-radius: 50%;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+#rotary-marker {
+  width: 2px;
+  height: 16px;
+  background: #fff;
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  border-radius: 1px;
+}
+.rotary-labels {
+  display: flex;
+  flex-wrap: wrap;
+  width: 64px;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #888;
+}
+#rotary-value { font-size: 11px; color: #0f0; }

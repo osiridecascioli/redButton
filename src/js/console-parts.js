@@ -1,7 +1,7 @@
 // Individual console part builders
 
 function buildSwitches() {
-  const area = document.getElementById('controls-left');
+  const area = document.querySelector('[data-control-group="switches"]');
   ['aux', 'backup', 'override'].forEach(id => {
     const labels = { aux: 'AUX POWER', backup: 'BACKUP SYS', override: 'OVERRIDE' };
     const div = document.createElement('div');
@@ -19,7 +19,7 @@ function buildSwitches() {
 }
 
 function buildColorButtons() {
-  const area = document.getElementById('controls-right');
+  const area = document.querySelector('[data-control-group="color-buttons"]');
   ['green', 'blue', 'yellow'].forEach(color => {
     const div = document.createElement('div');
     div.className = 'button-row';
@@ -36,7 +36,7 @@ function buildColorButtons() {
 }
 
 function buildKeypad() {
-  const area = document.getElementById('controls-center');
+  const area = document.querySelector('[data-control-group="keypad"]');
   area.innerHTML = `<div id="keypad">
     <div class="keypad-display" id="keypad-display">----</div>
     <div class="keypad-grid"></div></div>`;

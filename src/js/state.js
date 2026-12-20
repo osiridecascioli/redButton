@@ -4,6 +4,9 @@ const G = {
   step: 0,              // current story step
   score: 0,
   redPressCount: 0,
+  redPresses: 0,        // 0, 1, or 2 — resets on new game
+  cageOpens: 0,         // count of cage opens
+  inPunishmentPause: false,
   cageOpen: false,
   switches: { aux: false, backup: false, override: false },
   lever: 0,             // 0-3

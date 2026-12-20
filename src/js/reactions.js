@@ -1,86 +1,139 @@
-// Reactive narrator - responds to off-script actions
-// Especially the red button, which should ALWAYS get a reaction
+// Reactive narrator — red button and cage interactions
+// New behavior: 2 presses max, 30-second punishment pause, task interruption
 
 const Reactions = (() => {
   let enabled = true;
-  let reacting = false;
-  let cageWarnings = 0;
-  let redWarnings = 0;
-  const RED_OVERRIDE_THRESHOLD = 6;
 
-  const cageLines = [
-    "Did you just touch the safety cover?",
-    "I saw that. Step away from the red button.",
-    "What part of 'do not touch' was unclear?",
-    "The safety cover exists for a REASON.",
-    "You're testing me. I see.",
-    "Every operator does this. Every single one.",
-  ];
-
-  const redLines = [
-    ["You pressed it.", "During a TASK.", "I'm not angry. I'm disappointed."],
-    ["Again?", "Really?", "You know it doesn't do anything, right?", "...Right?"],
-    ["At this point I think you have a problem.", "A clinical, diagnosable problem."],
-    ["I'm going to stop reacting.", "That's what you want, isn't it?", "Attention."],
-    ["...", "Fine. Press it again. See if I care."],
-    ["I don't care."],
-  ];
+  // ---- Cage interaction ----
 
   async function onCageTouched() {
-    if (!enabled || reacting || G.phase !== 'playing') return;
-    if (G.step >= 100) return;
-    reacting = true;
-    const line = cageLines[Math.min(cageWarnings, cageLines.length - 1)];
-    cageWarnings++;
-    await Narrator.say(line, 1200);
-    reacting = false;
+    if (!enabled || G.phase !== 'playing') return;
+    G.cageOpens++;
+    // Interrupt narrator immediately, then react
+    _interruptNarrator();
+    await Narrator.sayKey('red.cage_open', 1200);
+    // Task continues — cage open does not reset or end task
   }
 
-  async function onRedPressed() {
-    if (!enabled || reacting || G.phase !== 'playing') return;
-    if (G.step >= 100) return;
-    reacting = true;
+  // ---- Red button press ----
 
-    if (redWarnings >= RED_OVERRIDE_THRESHOLD) {
-      // Player won't stop - abandon story, go to override ending
-      await redOverrideEnding();
+  async function onRedPressed() {
+    if (!enabled || G.phase !== 'playing') return;
+
+    G.redPresses++;
+    Sfx.bigPress();
+    _alarm();
+
+    if (G.redPresses >= 2) {
+      await _secondPress();
       return;
     }
 
-    const lines = redLines[Math.min(redWarnings, redLines.length - 1)];
-    redWarnings++;
-    for (const line of lines) {
-      await Narrator.say(line, 1000);
-    }
-    reacting = false;
+    await _firstPress();
   }
 
-  async function redOverrideEnding() {
+  async function _firstPress() {
+    // Interrupt everything
+    _interruptAll();
+    G.inPunishmentPause = true;
+
+    await Narrator.sayKey('red.first_press', 1000);
+
+    // 30-second punishment pause with suspension dots
+    const resolved = await _punishmentPause(30000);
+
+    G.inPunishmentPause = false;
+
+    if (resolved === 'red') {
+      // Red pressed again during pause — handled by onRedPressed re-entry
+      return;
+    }
+
+    // Player interacted with another control or timeout expired
+    if (resolved === 'timeout') {
+      await Narrator.sayKey('red.timeout_resume', 1000);
+    } else {
+      await Narrator.sayKey('red.resume', 1000);
+    }
+  }
+
+  async function _secondPress() {
+    _interruptAll();
+    await Narrator.sayKey('red.second_press', 1500);
     G.phase = 'ended';
-    clearTimers();
-    G.waitingFor = null;
-
-    await Narrator.say("You know what? Fine.", 1500);
-    await Narrator.say("You clearly have no interest in doing your job.", 1200);
-    await Narrator.say("You just came here to press the red button.", 1500);
-    await Narrator.say("Over and over.", 1000);
-    await Narrator.say("Like a toddler with a toy.", 1500);
-    await Narrator.say("I had a whole training program prepared.", 1200);
-    await Narrator.say("Sequences. Procedures. A cognitive evaluation.", 1500);
-    await Narrator.say("But no. The red button.", 2000);
-    await Narrator.say("You didn't even ask what it does.", 1200);
-    await Narrator.say("It doesn't do anything, by the way.", 1500);
-    await Narrator.say("It never did.", 1200);
-    setScore(G.score - 200);
-    await Narrator.say("I'm filing you under 'lost cause'.", 2000);
-
     Narrator.clear();
     showGameOver('IRREDEEMABLE', G.score);
   }
 
-  function disable() { enabled = false; }
-  function enable() { enabled = true; }
-  function isReacting() { return reacting; }
+  // ---- Punishment pause ----
+  // Returns 'red' | 'input' | 'timeout'
 
-  return { onCageTouched, onRedPressed, disable, enable, isReacting };
+  function _punishmentPause(ms) {
+    return new Promise(resolve => {
+      let done = false;
+      let dotCount = 0;
+      const el = document.getElementById('narrator-text');
+
+      const dotInterval = setInterval(() => {
+        dotCount = (dotCount % 3) + 1;
+        if (el) el.textContent = '.'.repeat(dotCount);
+      }, 2000);
+      G.timers.push(dotInterval);  // won't clear via clearTimeout but that's ok
+
+      const timer = setTimeout(() => {
+        if (done) return;
+        done = true;
+        clearInterval(dotInterval);
+        G.waitingFor = null;
+        resolve('timeout');
+      }, ms);
+      G.timers.push(timer);
+
+      G.waitingFor = (action) => {
+        if (done) return;
+        if (action === 'red:press' || action.startsWith('red:press')) {
+          done = true;
+          clearInterval(dotInterval);
+          clearTimeout(timer);
+          G.waitingFor = null;
+          resolve('red');
+          return;
+        }
+        // cage opens during pause: irritated comment, dots continue
+        if (action === 'cage:open') {
+          Narrator.sayKey('red.cage_open', 800);
+          return;
+        }
+        // Any other control ends the pause
+        done = true;
+        clearInterval(dotInterval);
+        clearTimeout(timer);
+        G.waitingFor = null;
+        resolve('input');
+      };
+    });
+  }
+
+  // ---- Helpers ----
+
+  function _interruptNarrator() {
+    // Skip typewriter animation only — do NOT call clearTimers(),
+    // which would destroy task runner timeouts and freeze the game.
+    Narrator.skip();
+  }
+
+  function _interruptAll() {
+    clearTimers();
+    G.waitingFor = null;
+  }
+
+  function _alarm() {
+    Sfx.alarm();
+    setTimeout(() => Sfx.alarm(), 300);
+  }
+
+  function disable() { enabled = false; }
+  function enable()  { enabled = true; }
+
+  return { onCageTouched, onRedPressed, disable, enable };
 })();
