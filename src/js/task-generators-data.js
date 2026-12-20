@@ -40,7 +40,7 @@ const ACTION_GENERATORS = [
       const val = _randomFrom(positions);
       return { action: { type: 'lever', target: null, value: val },
                match: 'lever:' + val,
-               text: 'Set throttle to ' + val + '.' };
+               text: 'Set power to ' + val + '.' };
     },
   },
   {
@@ -50,7 +50,7 @@ const ACTION_GENERATORS = [
       const val = _randomFrom(values);
       return { action: { type: 'dial', target: null, value: val },
                match: 'dial:' + val,
-               text: 'Set frequency to ' + val + '.' };
+               text: 'Set channel to ' + val + '.' };
     },
   },
   {
@@ -90,7 +90,7 @@ const ACTION_GENERATORS = [
       } while (true);  // eslint-disable-line no-constant-condition
       return { action: { type: 'freq', target: null, value: val },
                match: 'freq:' + val.toFixed(1),
-               text: 'Tune frequency to ' + val.toFixed(1) + '.' };
+               text: 'Tune freq to ' + val.toFixed(1) + '.' };
     },
   },
   {

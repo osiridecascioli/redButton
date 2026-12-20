@@ -65,4 +65,6 @@ function buildConsole() {
   buildFreqSelector(document.querySelector('[data-control-group="freq"]'));
   buildLEDs(document.querySelector('[data-control-group="leds"]'));
   buildRotarySelector(document.querySelector('[data-control-group="rotary"]'));
+  buildDeco();
+  buildDecoAnim();
 }

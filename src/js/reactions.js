@@ -10,15 +10,15 @@ const Reactions = (() => {
     if (!enabled || G.phase !== 'playing') return;
     G.cageOpens++;
 
-    const release = Narrator.interrupt();
+    const handle = Narrator.interrupt();
 
     const lines = Phrases.getRaw('red.cage_open');
     const idx = Math.min(G.cageOpens - 1, lines.length - 1);
-    await Narrator.say(lines[idx], 1200);
+    await handle.say(lines[idx], 1200);
 
     Countdown.start();
     await wait(1500);
-    release();
+    handle.release();
   }
 
   // ---- Red button press ----
@@ -41,18 +41,18 @@ const Reactions = (() => {
   }
 
   async function _firstPress() {
-    const release = Narrator.interrupt();
+    const handle = Narrator.interrupt();
     _interruptAll();
     G.inPunishmentPause = true;
 
     const lines = Phrases.getRaw('red.first_press');
     for (const line of lines) {
-      await Narrator.say(line, 1200);
+      await handle.say(line, 1200);
     }
 
     const resolved = await _punishmentPause(30000);
     G.inPunishmentPause = false;
-    release();
+    handle.release();
 
     if (resolved === 'red') return;
 

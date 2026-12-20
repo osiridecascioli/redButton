@@ -24,9 +24,9 @@ globalThis.G = {
 //  so we merge them to share scope)
 const dataSrc = readFileSync(join(__dir, '../src/js/task-generators-data.js'), 'utf8');
 const genSrc  = readFileSync(join(__dir, '../src/js/task-generator.js'), 'utf8');
-const combined = dataSrc + '\n' + genSrc.replace('const TaskGen', 'export const TaskGen');
+const combined = dataSrc.replace('const ACTION_GENERATORS', 'export const ACTION_GENERATORS') + '\n' + genSrc.replace('const TaskGen', 'export const TaskGen');
 const dataUri = 'data:text/javascript;base64,' + Buffer.from(combined).toString('base64');
-const { TaskGen } = await import(dataUri);
+const { TaskGen, ACTION_GENERATORS } = await import(dataUri);
 
 // ---- tests ----
 
@@ -76,6 +76,14 @@ test('instruction sentence count equals action count', () => {
   // Split by '. ' gives 3 parts for 3 sentences.
   const parts = task.instruction.split('. ');
   assert.equal(parts.length, 3);
+});
+
+test('flip switch match string is lowercase', () => {
+  G.flipSwitches = { alpha: false, omega: false };
+  const flipGen = ACTION_GENERATORS.find(g => g.type === 'flip-switches');
+  const result = flipGen.generate();
+  assert.ok(/^flip:[a-z]+:(on|off)$/.test(result.match),
+    'flip match should be lowercase, got: ' + result.match);
 });
 
 test('switch action targets opposite of current state (aux=false → on)', () => {

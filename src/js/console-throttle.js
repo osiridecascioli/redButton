@@ -6,7 +6,7 @@ function buildThrottle(container) {
   area.id = 'throttle-area';
 
   area.innerHTML = `
-    <div class="control-label">THR-1</div>
+    <div class="control-label">THRUST</div>
     <div id="throttle-track">
       <div id="throttle-handle"></div>
     </div>

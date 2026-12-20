@@ -9,7 +9,7 @@ const Narrator = (() => {
 
   function init() {
     el = document.getElementById('narrator-text');
-    const box = document.getElementById('narrator');
+    document.getElementById('narrator');
     el.addEventListener('click', () => { skipRequested = true; });
   }
 
@@ -21,27 +21,7 @@ const Narrator = (() => {
     document.getElementById('narrator').classList.remove('active');
   }
 
-  /**
-   * Interrupt current narrator flow. Skips current typewriter and
-   * holds a lock so the interrupted sequence waits before resuming.
-   * @returns {Function} release — call when interrupt content is done
-   */
-  function interrupt() {
-    skipRequested = true;
-    _interruptPromise = new Promise(r => { _interruptResolve = r; });
-    return function release() {
-      _interruptResolve && _interruptResolve();
-      _interruptPromise = null;
-      _interruptResolve = null;
-    };
-  }
-
-  // say(text, pause) or say(text, pause, true) to mark as instruction
-  async function say(text, pause, instruction) {
-    // If an interrupt is active, wait for it to finish before playing
-    if (_interruptPromise) {
-      await _interruptPromise;
-    }
+  async function _sayCore(text, pause, instruction) {
     if (typeof pause === 'undefined') pause = 800;
     show();
     typing = true;
@@ -65,6 +45,32 @@ const Narrator = (() => {
     if (pause > 0) {
       await wait(pause);
     }
+  }
+
+  /**
+   * Interrupt current narrator flow. Skips current typewriter and
+   * holds a lock so the interrupted sequence waits before resuming.
+   * @returns {{ release: Function, say: Function }}
+   */
+  function interrupt() {
+    skipRequested = true;
+    _interruptPromise = new Promise(r => { _interruptResolve = r; });
+    return {
+      release() {
+        if (_interruptResolve) _interruptResolve();
+        _interruptPromise = null;
+        _interruptResolve = null;
+      },
+      /** Say text without checking the interrupt lock (no deadlock). */
+      say(text, pause, instruction) {
+        return _sayCore(text, pause, instruction);
+      },
+    };
+  }
+
+  async function say(text, pause, instruction) {
+    if (_interruptPromise) await _interruptPromise;
+    return _sayCore(text, pause, instruction);
   }
 
   async function sayLines(lines) {
@@ -96,7 +102,6 @@ const Narrator = (() => {
 
   /**
    * Say a phrase looked up from the Phrases pool.
-   * Falls back to the key string if Phrases is not loaded.
    * @param {string} key - dot-notation phrase key
    * @param {number} [pause=800]
    * @param {boolean} [instruction=false]
@@ -112,9 +117,7 @@ const Narrator = (() => {
   }
 
   /** Skip the current typewriter animation to end immediately. */
-  function skip() {
-    skipRequested = true;
-  }
+  function skip() { skipRequested = true; }
 
   return { init, say, sayKey, sayLines, sayPool, interrupt, clear, show, hide, skip };
 })();

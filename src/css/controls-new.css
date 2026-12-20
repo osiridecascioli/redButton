@@ -103,7 +103,7 @@
   min-width: 70px;
   text-align: center;
 }
-.freq-knobs { display: flex; gap: 10px; }
+.freq-knobs { display: flex; gap: 8px; justify-content: center; }
 .freq-knob {
   display: flex;
   flex-direction: column;

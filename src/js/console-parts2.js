@@ -3,7 +3,7 @@
 function buildLever() {
   const area = document.querySelector('[data-control-group="lever"]');
   area.innerHTML = `
-    <div class="control-label">THROTTLE</div>
+    <div class="control-label">POWER</div>
     <div id="lever-track">
       <div id="lever-markers">
         <span>0</span><span>1</span><span>2</span><span>3</span>
@@ -42,7 +42,7 @@ function buildLever() {
 function buildDial() {
   const area = document.querySelector('[data-control-group="dial"]');
   area.innerHTML = `
-    <div class="control-label">FREQUENCY</div>
+    <div class="control-label">CHANNEL</div>
     <div id="dial">
       <div id="dial-knob"><div id="dial-marker"></div></div>
     </div>

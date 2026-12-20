@@ -45,7 +45,7 @@ global.Narrator = {
   say:       async () => {},
   clear:     () => {},
   skip:      () => {},
-  interrupt: () => () => {}, // returns a no-op release function
+  interrupt: () => ({ release: () => {}, say: async () => {} }),
 };
 global.wait = async () => {};
 

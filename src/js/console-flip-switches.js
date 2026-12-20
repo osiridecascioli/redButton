@@ -40,8 +40,8 @@ function _buildFlipUnit(name) {
     cover.classList.add('open');
     toggle.classList.remove('blocked');
     Sfx.click();
-    addAction('flip-cover:' + name + ':open');
-    Controls.checkAction('flip-cover:' + name);
+    addAction('flip-cover:' + name.toLowerCase() + ':open');
+    Controls.checkAction('flip-cover:' + name.toLowerCase());
   });
 
   toggle.addEventListener('click', () => {
@@ -51,8 +51,8 @@ function _buildFlipUnit(name) {
     state ? Sfx.switchOn() : Sfx.switchOff();
     const val = state ? 'on' : 'off';
     G.flipSwitches[name.toLowerCase()] = state;
-    addAction('flip:' + name + ':' + val);
-    Controls.checkAction('flip:' + name + ':' + val);
+    addAction('flip:' + name.toLowerCase() + ':' + val);
+    Controls.checkAction('flip:' + name.toLowerCase() + ':' + val);
   });
 
   unit.appendChild(cover);

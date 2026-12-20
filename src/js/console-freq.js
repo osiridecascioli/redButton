@@ -23,12 +23,17 @@ function buildFreqSelector(container) {
     <div class="freq-knobs">
       <div class="freq-knob">
         <div class="freq-knob-btn" id="freq-coarse-up">▲</div>
-        <div class="freq-knob-label">COARSE</div>
+        <div class="freq-knob-label">×100</div>
         <div class="freq-knob-btn" id="freq-coarse-dn">▼</div>
       </div>
       <div class="freq-knob">
+        <div class="freq-knob-btn" id="freq-med-up">▲</div>
+        <div class="freq-knob-label">×10</div>
+        <div class="freq-knob-btn" id="freq-med-dn">▼</div>
+      </div>
+      <div class="freq-knob">
         <div class="freq-knob-btn" id="freq-fine-up">▲</div>
-        <div class="freq-knob-label">FINE</div>
+        <div class="freq-knob-label">×0.1</div>
         <div class="freq-knob-btn" id="freq-fine-dn">▼</div>
       </div>
     </div>`;
@@ -46,8 +51,10 @@ function buildFreqSelector(container) {
     Controls.checkAction('freq:' + freqVal.toFixed(1));
   }
 
-  area.querySelector('#freq-coarse-up').addEventListener('click', () => update(10));
-  area.querySelector('#freq-coarse-dn').addEventListener('click', () => update(-10));
+  area.querySelector('#freq-coarse-up').addEventListener('click', () => update(100));
+  area.querySelector('#freq-coarse-dn').addEventListener('click', () => update(-100));
+  area.querySelector('#freq-med-up').addEventListener('click', () => update(10));
+  area.querySelector('#freq-med-dn').addEventListener('click', () => update(-10));
   area.querySelector('#freq-fine-up').addEventListener('click', () => update(0.1));
   area.querySelector('#freq-fine-dn').addEventListener('click', () => update(-0.1));
 }
