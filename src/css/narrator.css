@@ -14,7 +14,6 @@
 
 #narrator.active {
   opacity: 1;
-  pointer-events: auto;
 }
 
 #narrator-text {
@@ -26,6 +25,7 @@
   max-width: 700px;
   margin: 0 auto;
   cursor: pointer;
+  pointer-events: auto;
 }
 
 #narrator-text .cursor {
