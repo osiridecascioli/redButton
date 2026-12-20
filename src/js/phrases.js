@@ -26,5 +26,15 @@ const Phrases = (() => {
     return variants[Math.floor(Math.random() * variants.length)];
   }
 
-  return { register, get, _pool };
+  /**
+   * Return the raw pool entry for `key` without random pick.
+   * Used for sequential content (endings, red press sequences).
+   * @param {string} key
+   * @returns {Array|null}
+   */
+  function getRaw(key) {
+    return _pool[key] || null;
+  }
+
+  return { register, get, getRaw, _pool };
 })();

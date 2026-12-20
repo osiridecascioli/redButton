@@ -33,15 +33,41 @@ global.G = makeG();
 
 // Minimal Sfx stub
 global.Sfx = { alarm: () => {}, bigPress: () => {} };
-global.setTimeout = (fn, ms) => { return 0; };
+global.Countdown = { start: () => {}, stop: () => {}, init: () => {} };
+global.setInterval = () => 0;
+global.setTimeout = (fn, ms) => { fn(); return 0; };
 global.clearTimeout = () => {};
 global.clearInterval = () => {};
 
 // Minimal Narrator stub
 global.Narrator = {
-  sayKey: async () => {},
-  say:    async () => {},
-  clear:  () => {},
+  sayKey:    async () => {},
+  say:       async () => {},
+  clear:     () => {},
+  skip:      () => {},
+  interrupt: () => () => {}, // returns a no-op release function
+};
+global.wait = async () => {};
+
+// Minimal Phrases stub — getRaw returns arrays for keys used by reactions.js
+global.Phrases = {
+  getRaw: (key) => {
+    const data = {
+      'red.cage_open':    ['Cage line 1', 'Cage line 2', 'Cage line 3',
+                           'Cage line 4', 'Cage line 5', 'Cage line 6'],
+      'red.first_press':  ['You pressed it.', 'During a TASK.'],
+      'red.second_press': ['Again.', 'You pressed it again.'],
+    };
+    return data[key] || null;
+  },
+  get: (key) => key,
+};
+
+// Minimal Finale stub
+global.Finale = {
+  endGame: async (type) => {
+    global._lastGameOver = { type, score: global.G.score };
+  },
 };
 
 // Load reactions.js

@@ -75,6 +75,8 @@ Documentation:
   meaningless modules. Above 170, no exceptions.
 - **Every exported pure function must have tests — ENFORCED**. Tests
   go in `test/` with naming `<module>.test.js`.
+- **Every bugfix must have a regression test — ENFORCED**. If you
+  fix a bug, write a test that fails without the fix and passes with it.
 - **Run tests after every change**: `node --test 'test/*.test.js'`
 - **No unbounded arrays**. Every array that grows over time must have
   an explicit cap (`.shift()` when over max).

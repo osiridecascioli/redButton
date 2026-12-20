@@ -29,6 +29,7 @@ function buildThrottle(container) {
   function applyVal(v) {
     if (v === throttleVal) return;
     throttleVal = v;
+    G.throttle = throttleVal;
     const pct = throttleVal / 100;
     const maxBottom = track.offsetHeight - handle.offsetHeight - 2;
     handle.style.bottom = Math.round(pct * maxBottom) + 'px';

@@ -1,28 +1,33 @@
-// Task runner — executes a task definition from tasks.js
-// Depends on: Story.waitFor, Narrator, Phrases, G, Sfx, setScore, setStatus
+// Task runner — executes a generated task from TaskGen.generate()
+// Depends on: Narrator, Phrases, G, Sfx, setScore, setStatus
 
 const TASK_TIMEOUT = 15000;
 const RED_INTERRUPT = 'red-button';
 
+/** Map task index → emotional phase name. */
+function _getPhase(taskIndex) {
+  if (taskIndex < 2) return 'condescending';
+  if (taskIndex < 4) return 'grudging';
+  if (taskIndex < 6) return 'nervous';
+  return 'unraveling';
+}
+
 /**
  * Run a single task. Resolves when complete, rejects with
  * { interrupted: 'red-button' } if the red button is pressed mid-task.
- * @param {Object} task - task definition from Tasks.pick()
+ * @param {Object} task - generated task from TaskGen.generate()
  * @returns {Promise<void>}
  */
 async function runTask(task) {
-  await Narrator.sayKey(task.instructionKey, 500, true);
-  setStatus('TASK: ' + task.id.toUpperCase().replace(/-/g, ' '));
+  const total = task.actions.length;
+  setProgress(0);
 
-  for (const action of task.actions) {
-    if (_isAlreadyCorrect(action)) {
-      await Narrator.sayKey('task.already_correct', 600);
-      continue;
-    }
+  await Narrator.say(task.instruction, 500, true);
+  setStatus('TASK ACTIVE');
 
-    const match = _actionMatch(action);
+  for (let i = 0; i < task.actions.length; i++) {
+    const match = task._matches[i];
     let result = null;
-    let attempts = 0;
 
     while (true) {
       result = await _waitWithInterrupt(match, TASK_TIMEOUT);
@@ -32,78 +37,43 @@ async function runTask(task) {
       }
 
       if (result === null) {
-        // timeout
-        await Narrator.sayKey('task.timeout', 800);
-        attempts++;
+        await Narrator.sayPool('task.timeout', 800);
         continue;
       }
 
-      if (_matches(result, action)) break;
+      if (result === match) break;
 
-      // Wrong action
       setScore(G.score - 5);
-      await Narrator.sayKey('task.wrong', 800);
-      attempts++;
+      await Narrator.sayPool('task.wrong', 800);
     }
+
+    setProgress((i + 1) / total * 100);
   }
 
+  completeProgress();
   Sfx.success();
   setScore(G.score + 20);
-  await Narrator.sayKey('task.success', 800);
+  await Narrator.sayPool('success.' + _getPhase(G.taskIndex), 1000);
 }
 
+
 /**
- * Pause between tasks. Narrator discourages red button presses.
- * Interruptible by red button (triggers punishment pause flow).
+ * Pause between tasks with positional narrative beat.
+ * Interruptible by red button.
  * @param {number} taskIndex - 0-based index of task just completed
  * @returns {Promise<void>}
  */
 async function interTaskPause(taskIndex) {
-  const tier = taskIndex < 3 ? 'calm' : taskIndex < 6 ? 'nervous' : 'desperate';
   const delay = 3000 + Math.floor(Math.random() * 3) * 1000;
-
-  // Wait the random delay, interruptible by red button
   const result = await _waitWithInterrupt('__none__', delay);
 
   if (result === RED_INTERRUPT) {
     throw { interrupted: RED_INTERRUPT };
   }
 
-  await Narrator.sayKey('between.' + tier, 800);
-}
-
-/** Build the action match string from an action definition. */
-function _actionMatch(action) {
-  switch (action.type) {
-    case 'btn':    return 'btn:' + action.target;
-    case 'switch': return 'switch:' + action.target.toLowerCase() + ':' + action.value;
-    case 'lever':  return 'lever:' + action.value;
-    case 'dial':   return 'dial:' + action.value;
-    case 'key':    return 'keypad:' + action.code;
-    default:       return action.type;
-  }
-}
-
-/** Check if a fired action matches the expected action definition. */
-function _matches(fired, action) {
-  return fired === _actionMatch(action);
-}
-
-/**
- * Returns true if the control is already in the target state,
- * so no interaction is needed.
- */
-function _isAlreadyCorrect(action) {
-  switch (action.type) {
-    case 'switch':
-      return G.switches[action.target.toLowerCase()] === (action.value === 'on');
-    case 'lever':
-      return G.lever === action.value;
-    case 'dial':
-      return G.dial === action.value;
-    default:
-      return false; // buttons, keypad: always require interaction
-  }
+  // Positional beat: after.1 through after.7 (index 0 → "after.1")
+  const beatKey = 'after.' + (taskIndex + 1);
+  await Narrator.sayPool(beatKey, 1200);
 }
 
 /**
@@ -117,13 +87,13 @@ function _waitWithInterrupt(match, ms) {
 
     G.waitingFor = (action) => {
       if (done) return;
-      if (action === 'red:press' || action.startsWith('red:press')) {
+      if (action === 'red:press') {
         done = true;
         G.waitingFor = null;
         resolve(RED_INTERRUPT);
         return;
       }
-      if (action.startsWith(match) || action === match) {
+      if (action === match) {
         done = true;
         G.waitingFor = null;
         resolve(action);

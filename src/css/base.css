@@ -2,7 +2,7 @@
 
 body {
   background: #0a0a0a;
-  color: #c8c8c8;
+  color: #ddd;
   font-family: 'Courier New', monospace;
   overflow: hidden;
   height: 100vh;
@@ -37,6 +37,30 @@ button {
 }
 
 button:active { transform: scale(0.95); }
+
+/* Countdown timer — sits between controls and log panel */
+#countdown {
+  position: absolute;
+  top: 50%;
+  right: 300px;
+  transform: translateY(-50%);
+  font-family: 'Courier New', monospace;
+  font-size: 36px;
+  color: #c00;
+  text-shadow: 0 0 10px rgba(204, 0, 0, 0.5);
+  z-index: 1000;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+#countdown.urgent {
+  color: #f00;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+  animation: countdown-pulse 0.5s ease infinite;
+}
+@keyframes countdown-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.7; }
+}
 
 /* Progressive reveal transitions */
 .control-group-container {

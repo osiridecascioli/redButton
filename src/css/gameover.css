@@ -15,7 +15,7 @@
 
 #gameover-classification {
   font-size: 10px;
-  color: #444;
+  color: #ddd;
   letter-spacing: 4px;
   text-transform: uppercase;
   margin-bottom: 30px;
@@ -31,20 +31,20 @@
 
 #gameover-score {
   font-size: 14px;
-  color: #333;
+  color: #ddd;
   letter-spacing: 3px;
   margin-bottom: 50px;
 }
 
 #gameover-thanks {
   font-size: 16px;
-  color: #666;
+  color: #ddd;
   margin-bottom: 10px;
 }
 
 #gameover-next {
   font-size: 12px;
-  color: #444;
+  color: #ddd;
   letter-spacing: 2px;
   margin-bottom: 60px;
   opacity: 0;
@@ -55,7 +55,7 @@
 
 #gameover-restart {
   background: none;
-  color: #333;
+  color: #ddd;
   border: 1px solid #222;
   padding: 10px 24px;
   font-size: 12px;

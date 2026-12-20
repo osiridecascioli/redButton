@@ -10,7 +10,7 @@
 #title-logo {
   font-size: 96px;
   font-weight: bold;
-  color: #555;
+  color: #ddd;
   letter-spacing: -4px;
 }
 
@@ -21,7 +21,7 @@
 
 #title-sub {
   font-size: 14px;
-  color: #444;
+  color: #ddd;
   letter-spacing: 4px;
   text-transform: uppercase;
 }
@@ -30,7 +30,7 @@
   margin-top: 40px;
   padding: 12px 32px;
   background: #1a1a1a;
-  color: #888;
+  color: #ddd;
   border: 1px solid #333;
   font-size: 14px;
   letter-spacing: 3px;

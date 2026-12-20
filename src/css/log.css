@@ -15,7 +15,7 @@
 #log-header {
   padding: 10px 14px;
   font-size: 9px;
-  color: #444;
+  color: #ddd;
   letter-spacing: 3px;
   border-bottom: 1px solid #1a1a1a;
   text-transform: uppercase;
@@ -40,7 +40,7 @@
 }
 
 .log-entry {
-  color: #999;
+  color: #ddd;
   font-style: italic;
   line-height: 1.5;
   padding-bottom: 6px;
@@ -59,7 +59,7 @@
   to { opacity: 1; }
 }
 
-/* Adjust console to leave room for log */
-#screen {
+/* Offset console only when game is active (log is visible) */
+body.game-active #screen {
   margin-right: 280px;
 }

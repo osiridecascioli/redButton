@@ -39,14 +39,15 @@ function buildFreqSelector(container) {
 
   function update(delta) {
     freqVal = clampFreq(freqVal + delta);
+    G.freq = freqVal;
     display.textContent = freqVal.toFixed(1);
     Sfx.click();
     addAction('freq:' + freqVal.toFixed(1));
     Controls.checkAction('freq:' + freqVal.toFixed(1));
   }
 
-  area.querySelector('#freq-coarse-up').addEventListener('click', () => update(1));
-  area.querySelector('#freq-coarse-dn').addEventListener('click', () => update(-1));
+  area.querySelector('#freq-coarse-up').addEventListener('click', () => update(10));
+  area.querySelector('#freq-coarse-dn').addEventListener('click', () => update(-10));
   area.querySelector('#freq-fine-up').addEventListener('click', () => update(0.1));
   area.querySelector('#freq-fine-dn').addEventListener('click', () => update(-0.1));
 }

@@ -9,6 +9,8 @@ function showTitle() {
   ts.querySelector('#start-btn').addEventListener('click', () => {
     Sfx.click();
     ts.classList.add('hidden');
+    document.getElementById('log-panel').classList.remove('hidden');
+    document.body.classList.add('game-active');
     startGame();
   });
 }

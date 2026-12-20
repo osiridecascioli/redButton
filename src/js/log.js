@@ -5,6 +5,7 @@ const Log = (() => {
   function init() {
     const panel = document.createElement('div');
     panel.id = 'log-panel';
+    panel.classList.add('hidden');
     panel.innerHTML = `
       <div id="log-header">Transmission Log</div>
       <div id="log-entries"></div>`;

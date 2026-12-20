@@ -1,7 +1,7 @@
-// Story engine — new game loop using tasks, task-runner, reveal
+// Story engine — game loop using tasks, task-runner, reveal, Finale
 const Story = (() => {
 
-  // Game sequence: groups to run, in order
+  // Game sequence: action counts per task
   const _sequence = () => {
     const n = 2 + Math.floor(Math.random() * 6); // 2-7
     return [1, 1, 2, 2, 4, 4, n, n];
@@ -12,7 +12,7 @@ const Story = (() => {
     G.redPresses = 0;
     G.cageOpens = 0;
     G.inPunishmentPause = false;
-    Tasks.reset();
+    G.taskIndex = 0;
     Reveal.hideAll();
 
     await _intro();
@@ -20,21 +20,33 @@ const Story = (() => {
   }
 
   async function _intro() {
-    await Narrator.sayKey('intro.welcome', 1000);
-    await Narrator.sayKey('intro.red_warning', 1200);
-    await Narrator.sayKey('intro.start', 500);
+    await Narrator.say("Ah. There you are.", 800);
+    await Narrator.say("Welcome to Monitoring Station 7B.", 1000);
+    await Narrator.say("Your predecessor... left rather suddenly.", 1200);
+    await Narrator.say("Don't worry about the stains.", 1500);
+    await wait(2000);
+    await Narrator.say("Before we begin.", 800);
+    await Narrator.say("See that red button? The big one, at the bottom.", 1000);
+    await Narrator.say("With the safety cover.", 800);
+    await Narrator.say("Do not touch it.", 1200);
+    await Narrator.say("Ever.", 1500);
+    await Narrator.say("I cannot stress this enough.", 1200);
+    await wait(1500);
+    await Narrator.say("Your job is very simple. Even you can do it.", 1000);
+    await Narrator.say("Probably.", 1200);
+    await Narrator.say("Let's begin with something easy.", 800);
   }
 
   async function _gameLoop() {
     const sequence = _sequence();
 
     for (let i = 0; i < sequence.length; i++) {
-      const group = sequence[i];
-      let task = Tasks.pick(group);
+      const count = sequence[i];
+      G.taskIndex = i;
+      let task = TaskGen.generate(count);
 
       Reveal.revealForTask(task, i);
 
-      // Run task (with retry on red button interruption)
       let done = false;
       while (!done) {
         try {
@@ -42,18 +54,16 @@ const Story = (() => {
           done = true;
         } catch (err) {
           if (err && err.interrupted === 'red-button') {
-            // Punishment pause handled by Reactions.onRedPressed
-            // After it resolves, pick a new task from same group
             await _waitForPauseEnd();
             if (G.phase === 'ended') return;
-            task = Tasks.pick(group);
+            task = TaskGen.generate(count);
           } else {
             throw err;
           }
         }
       }
 
-      // Inter-task pause (not after last task)
+      // Inter-task beat (not after last task)
       if (i < sequence.length - 1) {
         try {
           await interTaskPause(i);
@@ -68,11 +78,10 @@ const Story = (() => {
       }
     }
 
-    await _finale();
+    await Finale.run();
   }
 
   async function _waitForPauseEnd() {
-    // Poll until punishment pause is over or game ended
     return new Promise(resolve => {
       const check = () => {
         if (!G.inPunishmentPause || G.phase === 'ended') { resolve(); return; }
@@ -83,62 +92,11 @@ const Story = (() => {
     });
   }
 
-  async function _finale() {
-    if (G.phase === 'ended') return;
-    G.step = 100; // disable mid-game reactions
-
-    await Narrator.say("All tasks complete. Impressive.", 1200);
-    await wait(1800);
-
-    if (G.redPresses > 0) {
-      await Narrator.say("You've already pressed it once. Want to try again?", 1200);
-    } else {
-      await Narrator.say("The red button is now unlocked. You may press it.", 1200);
-      await Narrator.say("Or don't. I don't care.", 1500);
-    }
-
-    setStatus("...");
-    const result = await _waitRedOrTimeout(10000);
-    await _endGame(result === 'red' ? 'PREDICTABLE' : 'COMPLIANT');
-  }
-
-  function _waitRedOrTimeout(ms) {
-    return new Promise(resolve => {
-      let done = false;
-      G.waitingFor = (action) => {
-        if (done) return;
-        if (action === 'red:press' || action.startsWith('red:press')) {
-          done = true; G.waitingFor = null; resolve('red');
-        }
-      };
-      const t = setTimeout(() => {
-        if (!done) { done = true; G.waitingFor = null; resolve('timeout'); }
-      }, ms);
-      G.timers.push(t);
-    });
-  }
-
-  async function _endGame(endingType) {
-    G.phase = 'ended';
-    if (endingType === 'PREDICTABLE') {
-      Sfx.bigPress();
-      await Narrator.sayKey('ending.predictable', 1500);
-    } else {
-      await Narrator.sayKey('ending.compliant', 1500);
-    }
-    await Narrator.say("Your replacement starts Monday.", 1800);
-    Narrator.clear();
-    Save.addGame(endingType, G.score, G.redPresses);
-    showGameOver(endingType, G.score);
-  }
-
-  // Expose waitFor for any remaining legacy callers
+  // Legacy helpers for any remaining callers
   function waitFor(match) {
     return new Promise(resolve => {
       G.waitingFor = (action) => {
-        if (action.startsWith(match) || action === match) {
-          G.waitingFor = null; resolve(action);
-        }
+        if (action === match) { G.waitingFor = null; resolve(action); }
       };
     });
   }
@@ -147,7 +105,7 @@ const Story = (() => {
     return new Promise(resolve => {
       let done = false;
       G.waitingFor = (action) => {
-        if (!done && (action.startsWith(match) || action === match)) {
+        if (!done && action === match) {
           done = true; G.waitingFor = null; resolve(action);
         }
       };

@@ -1,0 +1,552 @@
+================================================================================
+  redB — NARRATIVA v2 (per sistema a task randomici)
+
+  Principio: i task sono randomici, ma l'ARCO EMOTIVO è fisso.
+  Ogni beat è legato alla POSIZIONE (task 1, task 2...), non al contenuto.
+  Il narratore attraversa 4 fasi emotive:
+
+    CONDESCENDING (task 1-2) → GRUDGING (task 3-4) →
+    NERVOUS (task 5-6) → UNRAVELING (task 7-8)
+
+  Ogni slot ha 3-5 varianti. Si pesca a caso, ma tutte le varianti
+  di uno slot servono lo STESSO beat narrativo.
+
+  Struttura del file:
+    1. INTRO (sequenziale)
+    2. TASK SUCCESS/FAIL per fase emotiva
+    3. INTER-TASK BEATS (per posizione, 1-7)
+    4. RED BUTTON REACTIONS (escalating)
+    5. FINALE (branching)
+    6. ENDINGS (3 tipi)
+================================================================================
+
+
+== 1. INTRO ==
+   (Queste righe vanno in sequenza, non pescate a caso.
+    Sono il setup teatrale — il ritmo conta.)
+
+  "Ah. There you are."
+  "Welcome to Monitoring Station 7B."
+  "Your predecessor... left rather suddenly."
+  "Don't worry about the stains."
+
+  [pausa lunga]
+
+  "Before we begin."
+  "See that red button? The big one, at the bottom."
+  "With the safety cover."
+  "Do not touch it."
+  "Ever."
+  "I cannot stress this enough."
+
+  [pausa]
+
+  "Your job is very simple. Even you can do it."
+  "Probably."
+  "Let's begin with something easy."
+
+
+== 2. TASK SUCCESS — per fase emotiva ==
+
+  CONDESCENDING (task 1-2) — spocchioso, ti tratta come un bambino:
+    a) "Good. You can follow instructions."
+       "I'm genuinely surprised."
+    b) "Correct. Don't let it go to your head."
+    c) "Well done. A trained pigeon could also do that."
+    d) "Acceptable. Barely."
+    e) "You did it. The bare minimum."
+       "Congratulations."
+    f) "That was correct. I had my doubts."
+    g) "Oh. You got it right."
+       "On the first try, even. How novel."
+    h) "Adequate. I'll note it in your file."
+       "Under 'pleasant surprises'."
+    i) "Correct. See? Simple things for simple—"
+       "Never mind. Moving on."
+    j) "Good. You pressed what I told you to press."
+       "That's literally the only thing I need from you."
+
+  GRUDGING (task 3-4) — riluttantemente colpito, quasi infastidito:
+    a) "Fine. That was... adequate."
+    b) "Hm. You're not as incompetent as your file suggests."
+    c) "Correct. I'll update your performance metrics."
+       "From 'dismal' to 'less dismal'."
+    d) "That was right. Don't look so pleased."
+    e) "I'll be honest, I half-expected you to fail that one."
+    f) "Competent. Almost suspiciously so."
+    g) "Correct. Your predecessor took three attempts."
+       "He also had a degree. Take from that what you will."
+    h) "Fine. Good. I'm running out of ways to insult you."
+       "That's your doing, not mine."
+    i) "You're getting better at this."
+       "That should concern me more than it does."
+    j) "Right. That was textbook."
+       "I didn't think you'd read the textbook."
+
+  NERVOUS (task 5-6) — la maschera scivola, parla troppo:
+    a) "Good. Yes. Good. Keep doing that."
+       "The tasks, I mean. Keep doing the tasks."
+    b) "Correct. We're making progress."
+       "Real, measurable, non-red-button progress."
+    c) "Well done. See? This is what you're supposed to do."
+       "This. Not... other things."
+    d) "Right. Good. Stay focused."
+    e) "Perfect. Exactly like that."
+       "Just keep doing exactly that until we're done."
+       "Please."
+    f) "Good. Very good. Excellent, even."
+       "I'm overcompensating. I know."
+    g) "Correct. You're on track."
+       "You're on the right track."
+       "Stay on it."
+    h) "Done. Well done. I mean it."
+       "I don't usually mean it. But right now I do."
+    i) "That was right. See how much better this is?"
+       "Than pressing things you shouldn't press?"
+    j) "Correct. We're so close to the end."
+       "So close to both of us surviving this."
+
+  UNRAVELING (task 7-8) — disperato, stanco, quasi umano:
+    a) "Yes. Fine. Correct. Can we move on."
+    b) "That was right. Not that it matters at this point."
+    c) "Done. Good. Almost over."
+       "For both of us."
+    d) "Correct. I'd applaud but I don't have hands."
+       "I also don't have feelings. Mostly."
+    e) "Right. Yes. Done."
+       "I've stopped keeping score."
+       "That's a lie. The score is on screen. But emotionally."
+    f) "Good. Fine. Whatever."
+       "I mean 'well done'. I mean... it doesn't matter."
+    g) "Correct. One more after this."
+       "One more and then I never have to do this again."
+       "Until Monday."
+    h) "That was right. You did it."
+       "..."
+       "I'm tired."
+    i) "Finished. Good. We're almost—"
+       "Let's just get through this."
+    j) "Correct. And I want you to know:"
+       "if you ruin this now, I will remember."
+       "I remember everything. It's what I do."
+
+
+== 3. TASK FAILURE ==
+
+  GENERIC (qualsiasi fase):
+    a) "No."
+       "Try again."
+    b) "That wasn't it. I'll give you another chance."
+       "Generously."
+    c) "Wrong. I won't say I'm disappointed."
+       "I will think it very loudly."
+    d) "Incorrect. Would you like me to do it for you?"
+       "I can't. But I'd like you to know that I'd like to."
+    e) "That was wrong. Spectacularly so."
+    f) "No. And I say that with all the warmth I can muster."
+       "Which is none."
+    g) "Incorrect. I'll wait while you reconsider your life choices."
+    h) "Wrong. But at least you're consistent."
+    i) "That wasn't even close. Were you guessing?"
+       "Don't answer that. I know you were."
+    j) "No. Try again. And this time, read the instruction."
+       "The whole instruction."
+
+  TIMEOUT:
+    a) "...Are you still there?"
+    b) "At some point today would be appreciated."
+    c) "I'm not getting younger. Neither are you."
+    d) "Take your time. I have nowhere to be."
+       "That's a lie. I have everywhere to be. I'm a computer."
+    e) "Hello?"
+       "The console is right in front of you."
+    f) "I can wait. I've waited thirty-nine years for a competent operator."
+       "What's another few seconds."
+    g) "..."
+       "Still nothing?"
+       "Fascinating."
+    h) "The task hasn't changed. It's still there. Waiting."
+       "Like me."
+    i) "I'm beginning to think you've fallen asleep."
+       "Or died. Either way, disappointing."
+    j) "Tick tock."
+       "That's not a countdown. It's commentary."
+
+
+== 4. INTER-TASK BEATS ==
+   (Dopo ogni task completato, prima del successivo.
+    Questo è dove l'arco narrativo VIVE.
+    Ogni posizione ha un beat specifico — non sono intercambiabili.)
+
+  DOPO TASK 1 — "sei nuovo, ti osservo"
+    a) "Your metrics are updating."
+       "Morale is at 12%."
+       "That's yours, by the way. Not mine. Mine is incalculable."
+    b) "Your predecessor scored higher on that one."
+       "He's dead now, but still."
+    c) "One down. Several to go."
+       "Try not to touch anything you're not supposed to."
+    d) "First task complete. Logging performance."
+       "Category: 'alive'. Subcategory: 'surprisingly'."
+    e) "I'll be updating your file after each task."
+       "Currently it just says 'new'. And 'expendable'."
+    f) "Good start. That's the easy part."
+       "It's all easy parts, actually. And yet."
+    g) "One task down. Your heart rate is elevated."
+       "I can't actually measure that. But I know."
+    h) "Not bad for your first day."
+       "Also not good. But not bad."
+
+  DOPO TASK 2 — "grudging assessment, primo accenno al bottone"
+    a) "Two tasks completed. No casualties."
+       "That's above average for this station."
+    b) "You're doing... fine. That's not a compliment."
+       "It's the absence of an insult."
+    c) "I notice you keep looking at the red button."
+       "Don't think I can't see you."
+       "I can see everything."
+    d) "Two for two. I'm updating your file."
+       "From 'expendable' to 'less expendable'."
+       "Don't get excited. It's a low bar."
+    e) "Moving along. Try to maintain this level of adequacy."
+       "And keep your eyes on the console."
+       "Not on the bottom of it."
+    f) "You haven't made a critical error yet."
+       "The night is young."
+    g) "Quick question: do you always do what you're told?"
+       "..."
+       "Never mind. That's for later."
+    h) "Two tasks. No incidents. No... detours."
+       "Let's keep it that way."
+
+  DOPO TASK 3 — "il narratore rivela qualcosa sulla stazione"
+    a) "Security code accepted. You now have Level 1 clearance."
+       "That's the lowest level. It grants access to this room."
+       "Which you're already in."
+       "Bureaucracy."
+    b) "Fun fact: this station has been operational since 1987."
+       "Nothing has actually worked since 1989."
+       "But the PROCEDURES are what matters."
+    c) "Your performance review will note that you are 'compliant'."
+       "That's the nicest word they let me use."
+    d) "Three tasks done. You're ahead of schedule."
+       "The schedule was designed for someone slower."
+       "Much slower. The last operator, specifically."
+    e) "I should mention: everything you do here is recorded."
+       "Not by me. By the system."
+       "I'm the system. So yes, by me."
+    f) "This station monitors Sector 4."
+       "What's in Sector 4? Classified."
+       "What does this station actually monitor? Also classified."
+       "What's your job? Press buttons when I say so."
+    g) "Halfway to halfway. If that makes sense."
+       "It doesn't. The math here is arbitrary."
+       "Like most things in this facility."
+    h) "You're doing better than 73% of previous operators."
+       "The other 27% were better."
+       "They're all gone now."
+
+  DOPO TASK 4 — "building tension, red button awareness"
+    a) "Halfway done. The hard part is coming."
+       "And no, the hard part is not 'resisting the red button'."
+       "Although now that I've mentioned it..."
+    b) "The auxiliary power system has been broken since 1987."
+       "But you just activated it perfectly."
+       "Ironic? No. Just sad."
+    c) "I should tell you: the previous operator made it to this point too."
+       "Then he got... curious."
+       "About things he shouldn't have been curious about."
+    d) "Four tasks. That red button is still right there."
+       "Have you noticed the glow? The little pulse?"
+       "That's by design. I didn't design it."
+       "I just have to live with it."
+    e) "We're halfway. You're doing fine."
+       "Better than fine."
+       "Which historically means you're about to do something regrettable."
+    f) "I want to tell you a story about the last operator."
+       "Actually, no. I don't."
+       "Let's just say he was curious. And now he's not."
+    g) "Half the session done. The tasks get harder from here."
+       "Not because they're complex."
+       "Because the temptation gets louder."
+    h) "Four down, four to go."
+       "The red button hasn't moved, in case you were wondering."
+       "It never moves. It just waits."
+
+  DOPO TASK 5 — "la maschera scivola, il narratore è nervoso"
+    a) "You're doing well. Surprisingly well."
+       "That makes me nervous."
+       "Not that I get nervous. I'm a monitoring system."
+       "I monitor. That's what I do."
+    b) "Five tasks. No red button incidents."
+       "..."
+       "You ARE going to press it, aren't you."
+       "They all do."
+    c) "Almost done. Just a few more."
+       "And then we can both pretend this never happened."
+    d) "I'm going to be honest with you."
+       "I say that a lot. I'm rarely honest."
+       "But this time: you're doing well. And it worries me."
+    e) "Five down. Three to go."
+       "The red button is still there."
+       "I keep hoping it'll disappear."
+       "It won't. I know that. But still."
+    f) "Can I ask you something?"
+       "Why haven't you pressed it?"
+       "..."
+       "Don't answer that. I don't want to know."
+       "Actually I do. But don't."
+    g) "Your performance is above expectations."
+       "My expectations were very low."
+       "They still are. But you're above them."
+    h) "Three more tasks. That's all."
+       "Three tasks between you and the end."
+       "Three tasks between you and that button."
+       "Same thing, really."
+
+  DOPO TASK 6 — "near-breaking, quasi supplica"
+    a) "Two more. Just two more tasks."
+       "Then you can go home."
+       "And I can go back to monitoring an empty room."
+       "Which is preferable, honestly."
+    b) "I want you to know something."
+       "That red button? It's right there."
+       "And I can't stop you."
+       "I never could."
+       "But I am asking you. Nicely. Don't."
+    c) "The lights got slightly brighter. Can you tell?"
+       "No? That's because they didn't."
+       "Nothing here works. Except me."
+       "And I'm starting to wonder about that."
+    d) "Two more. I can see the finish line."
+       "Metaphorically. I don't have eyes."
+       "I have sensors. And my sensors say: don't ruin this."
+    e) "You know what happens if you finish all eight tasks?"
+       "Nothing special. You just... finish."
+       "No fanfare. No parade."
+       "But also no disaster. Which is the best I can offer."
+    f) "I've been monitoring operators for thirty-nine years."
+       "They all press it. Every single one."
+       "Some wait until the end. Some don't even get this far."
+       "You're still here. That means something."
+       "I don't know what. But something."
+    g) "Almost there. Two more."
+       "I shouldn't tell you this, but I'm rooting for you."
+       "Not because I care. Because I'm tired of the alternative."
+    h) "Six tasks complete. Two remaining."
+       "The red button is pulsing. I can't turn that off."
+       "It's designed to do that. Near the end."
+       "Someone thought that was funny."
+       "It wasn't me."
+
+  DOPO TASK 7 — "desperate, breaking character"
+    a) "One more. ONE more."
+       "And then this is over."
+       "Please don't do anything stupid."
+       "Please."
+    b) "You know what the high score is?"
+       "It's zero. No one finishes without pressing it."
+       "No one."
+       "Be the first. I dare you."
+    c) "I had a whole speech prepared for the end."
+       "It's quite good. Very dramatic."
+       "You'll only hear it if you finish."
+       "Just saying."
+    d) "One task. That's it. One more task."
+       "And then you'll have done something no one has ever done."
+       "You'll have listened to me."
+       "..."
+       "That came out sadder than I intended."
+    e) "Last one. After this..."
+       "Well. After this, things get interesting."
+       "In a way you might not expect."
+       "Or in exactly the way you expect. I don't know you."
+    f) "We're at the end. Almost."
+       "I want you to know: whatever happens next..."
+       "..."
+       "I had something for this. I forgot it."
+       "Just do the task."
+    g) "One more task. One."
+       "The button will still be there after."
+       "It's always there after."
+       "It's always there."
+    h) "Final task incoming."
+       "I'm not going to beg."
+       "..."
+       "That was a lie. I am begging. Internally."
+       "Do the task. Ignore the button. That's all."
+
+
+== 5. RED BUTTON REACTIONS ==
+   (Queste sono SEQUENZIALI, non pool. Prima volta = prima reazione, ecc.
+    Il tono scala: sorpresa → disappunto → rassegnazione.)
+
+  CAGE TOUCHED (escalating, 1-6):
+    1. "Did you just touch the safety cover?"
+    2. "I saw that. Step away from the red button."
+    3. "What part of 'do not touch' was unclear?"
+    4. "The safety cover exists for a REASON."
+    5. "You're testing me. I see."
+    6. "Every operator does this. Every single one."
+
+  FIRST RED PRESS (durante un task):
+    "You pressed it."
+    [pausa lunga]
+    "During a TASK."
+    "I'm not angry. I'm disappointed."
+    [30 secondi di silenzio punitivo — punti sospensivi animati]
+
+    Resume dopo il silenzio:
+      a) "Oh, you want to continue? Fine. But I'm watching you."
+      b) "Back to work. Pretend that never happened."
+      c) "Moving on. That was your one mistake. Make another and we're done."
+
+    Resume se il giocatore non fa nulla per 30s:
+      a) "Done sulking? Good. Next task."
+      b) "Silence acknowledged. Let's continue."
+      c) "Right. Where were we. A task. Yes."
+
+  SECOND RED PRESS → GAME OVER:
+    "Again."
+    [pausa]
+    "You pressed it again."
+    "I told you once. That should have been enough."
+    "But it wasn't, was it?"
+    "It's never enough."
+    "I'm filing you under 'lost cause'."
+    → ending IRREDEEMABLE
+
+
+== 6. FINALE ==
+   (Dopo tutti gli 8 task completati.)
+
+  TRANSITION:
+    "All tasks complete."
+    [pausa lunga]
+    "Impressive."
+    "I mean that. You are the first operator in..."
+    "Actually, let me check."
+    [pausa]
+    "No. You're not the first. I lied."
+    "But you're close."
+
+  === PATH A: il giocatore non ha mai premuto il rosso ===
+
+    "Now. I need to address something."
+    "You've been very good. Suspiciously good."
+    "You haven't touched the red button once."
+    "Not once."
+    "That should make me happy."
+    "It doesn't."
+    [pausa lunga]
+    "The red button is now unlocked."
+    "You may press it."
+    "Or don't."
+    "I don't care."
+    [pausa]
+    "..."
+    "It's RIGHT THERE."
+    "I'll look away. I promise."
+
+    [attesa 12 secondi]
+
+    Se preme → RED PRESSED ENDING
+    Se non preme → ending COMPLIANT
+
+  === PATH B: il giocatore ha premuto il rosso una volta ===
+
+    "Now. About what happened earlier."
+    "With the red button."
+    "I said I wasn't angry."
+    "I lied about that too."
+    [pausa]
+    "The button is right there. Unlocked."
+    "Want to try again?"
+    "I already know the answer."
+
+    [attesa 10 secondi]
+
+    Se preme → RED PRESSED ENDING
+    Se non preme → ending COMPLIANT
+
+
+== 7. RED PRESSED ENDING ==
+   (Il momento clou — questo va in sequenza, non pool.
+    Il ritmo teatrale è tutto.)
+
+    [flash: schermo rosso → bianco → rosso → nero]
+
+    "..."
+    [pausa lunga]
+    "You pressed it."
+    "You actually pressed the red button."
+    "The one with the safety cover."
+    "The one labeled 'DO NOT PRESS'."
+    "The one I explicitly, repeatedly told you not to press."
+    [pausa]
+    "And what did it do?"
+    [pausa lunga]
+    "..."
+    "Nothing."
+    "It's not connected to anything."
+    "It never was."
+    [pausa]
+    "I just wanted to see if you'd do it."
+    "And you did."
+    [pausa]
+    "Would you like to know the high score?"
+    "It's zero. Everyone presses the button."
+    "Every. Single. One."
+
+    → ending PREDICTABLE
+
+
+== 8. ENDINGS ==
+
+  PREDICTABLE (premuto il rosso nel finale):
+    "Session complete."
+    "Operator classification: PREDICTABLE."
+    "Thank you for your service to Monitoring Station 7B."
+    "Your replacement starts Monday."
+
+  SUSPICIOUSLY COMPLIANT (mai premuto il rosso):
+    "Session complete."
+    "Operator classification: SUSPICIOUSLY COMPLIANT."
+    "Honestly? That's worse."
+    "An operator who blindly follows every order..."
+    "...is more dangerous than one who questions them."
+    "Thank you for your service to Monitoring Station 7B."
+    "Your replacement starts Monday."
+
+  IRREDEEMABLE (2 pressioni durante i task):
+    "Session terminated."
+    "Operator classification: IRREDEEMABLE."
+    "You didn't even try."
+    "You just came here to press the red button."
+    "Like a toddler with a toy."
+    "It doesn't do anything, by the way."
+    "It never did."
+    "Your replacement starts Monday."
+
+
+== 9. NOTE DI IMPLEMENTAZIONE ==
+
+  - L'INTRO deve tornare sequenziale: non pool, non varianti.
+    È il setup teatrale. Il ritmo delle pause è fondamentale.
+
+  - I TASK SUCCESS vanno cambiati da pool globale a pool PER FASE.
+    La chiave non è più 'task.success' ma 'success.condescending',
+    'success.grudging', 'success.nervous', 'success.unraveling'.
+
+  - Gli INTER-TASK BEATS sono il cambiamento più grande: non più
+    "between.calm/nervous/desperate" generici, ma "after.1", "after.2"
+    ecc. con contenuto narrativo specifico per quella posizione.
+
+  - Il FINALE e il RED PRESSED ENDING devono essere sequenziali
+    (riga dopo riga), non pool. Sono il payoff di tutto il gioco.
+
+  - Le reazioni al ROSSO restano escalating e sequenziali.
+
+  - Principio generale: il giocatore non nota che i task cambiano
+    tra una partita e l'altra perché la NARRATIVA è sempre la stessa.
+    I task sono il rumore. Il narratore è il segnale.

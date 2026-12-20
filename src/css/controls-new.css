@@ -51,7 +51,7 @@
 }
 .flip-toggle.on { transform: translateY(-6px); background: #d4a844; }
 .flip-toggle.blocked { opacity: 0.4; cursor: default; }
-.flip-label { font-size: 9px; color: #888; letter-spacing: 1px; }
+.flip-label { font-size: 9px; color: #ddd; letter-spacing: 1px; }
 
 /* ---- Throttle slider ---- */
 #throttle-area {
@@ -82,7 +82,7 @@
   transition: background 0.1s;
 }
 #throttle-handle:active { cursor: grabbing; }
-#throttle-value { font-size: 11px; color: #0f0; min-width: 32px; text-align: center; }
+#throttle-value { font-size: 11px; color: #ddd; min-width: 32px; text-align: center; }
 
 /* ---- Frequency selector ---- */
 #freq-area {
@@ -93,7 +93,7 @@
 }
 #freq-display {
   background: #001100;
-  color: #00cc00;
+  color: #ddd;
   font-family: monospace;
   font-size: 16px;
   padding: 4px 8px;
@@ -116,7 +116,7 @@
   background: #333;
   border: 1px solid #555;
   border-radius: 50%;
-  color: #aaa;
+  color: #ddd;
   font-size: 12px;
   cursor: pointer;
   display: flex;
@@ -125,7 +125,7 @@
   user-select: none;
 }
 .freq-knob-btn:hover { background: #444; }
-.freq-knob-label { font-size: 8px; color: #666; }
+.freq-knob-label { font-size: 8px; color: #ddd; }
 
 /* ---- LED row ---- */
 #leds-area {
@@ -151,7 +151,7 @@
   transition: background 0.1s, box-shadow 0.1s;
 }
 .led-dot.on { background: #00ff44; box-shadow: 0 0 6px #00ff44; }
-.led-dot-label { font-size: 8px; color: #666; }
+.led-dot-label { font-size: 8px; color: #ddd; }
 
 /* ---- Rotary selector ---- */
 #rotary-area {
@@ -193,6 +193,6 @@
   width: 64px;
   justify-content: space-between;
   font-size: 10px;
-  color: #888;
+  color: #ddd;
 }
-#rotary-value { font-size: 11px; color: #0f0; }
+#rotary-value { font-size: 11px; color: #ddd; }

@@ -1,0 +1,36 @@
+// Phrase pools — task failure and timeout
+// Each variant is an array of strings (multi-line narrator sequence).
+Phrases.register({
+  'task.wrong': [
+    ["No.", "Try again."],
+    ["That wasn't it. I'll give you another chance.", "Generously."],
+    ["Wrong. I won't say I'm disappointed.",
+     "I will think it very loudly."],
+    ["Incorrect. Would you like me to do it for you?",
+     "I can't. But I'd like you to know that I'd like to."],
+    ["That was wrong. Spectacularly so."],
+    ["No. And I say that with all the warmth I can muster.",
+     "Which is none."],
+    ["Incorrect. I'll wait while you reconsider your life choices."],
+    ["Wrong. But at least you're consistent."],
+    ["That wasn't even close. Were you guessing?",
+     "Don't answer that. I know you were."],
+    ["No. Try again. And this time, read the instruction.",
+     "The whole instruction."],
+  ],
+  'task.timeout': [
+    ["...Are you still there?"],
+    ["At some point today would be appreciated."],
+    ["I'm not getting younger. Neither are you."],
+    ["Take your time. I have nowhere to be.",
+     "That's a lie. I have everywhere to be. I'm a computer."],
+    ["Hello?", "The console is right in front of you."],
+    ["I can wait. I've waited thirty-nine years for a competent operator.",
+     "What's another few seconds."],
+    ["...", "Still nothing?", "Fascinating."],
+    ["The task hasn't changed. It's still there. Waiting.", "Like me."],
+    ["I'm beginning to think you've fallen asleep.",
+     "Or died. Either way, disappointing."],
+    ["Tick tock.", "That's not a countdown. It's commentary."],
+  ],
+});

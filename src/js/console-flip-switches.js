@@ -50,8 +50,9 @@ function _buildFlipUnit(name) {
     toggle.classList.toggle('on', state);
     state ? Sfx.switchOn() : Sfx.switchOff();
     const val = state ? 'on' : 'off';
+    G.flipSwitches[name.toLowerCase()] = state;
     addAction('flip:' + name + ':' + val);
-    Controls.checkAction('flip:' + name);
+    Controls.checkAction('flip:' + name + ':' + val);
   });
 
   unit.appendChild(cover);

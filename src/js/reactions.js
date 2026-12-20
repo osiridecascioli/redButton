@@ -1,5 +1,5 @@
 // Reactive narrator — red button and cage interactions
-// New behavior: 2 presses max, 30-second punishment pause, task interruption
+// Depends on: Narrator, Phrases, G, Sfx, Countdown, Finale
 
 const Reactions = (() => {
   let enabled = true;
@@ -9,10 +9,16 @@ const Reactions = (() => {
   async function onCageTouched() {
     if (!enabled || G.phase !== 'playing') return;
     G.cageOpens++;
-    // Interrupt narrator immediately, then react
-    _interruptNarrator();
-    await Narrator.sayKey('red.cage_open', 1200);
-    // Task continues — cage open does not reset or end task
+
+    const release = Narrator.interrupt();
+
+    const lines = Phrases.getRaw('red.cage_open');
+    const idx = Math.min(G.cageOpens - 1, lines.length - 1);
+    await Narrator.say(lines[idx], 1200);
+
+    Countdown.start();
+    await wait(1500);
+    release();
   }
 
   // ---- Red button press ----
@@ -25,31 +31,31 @@ const Reactions = (() => {
     _alarm();
 
     if (G.redPresses >= 2) {
+      Countdown.stop();
       await _secondPress();
       return;
     }
 
+    Countdown.start();
     await _firstPress();
   }
 
   async function _firstPress() {
-    // Interrupt everything
+    const release = Narrator.interrupt();
     _interruptAll();
     G.inPunishmentPause = true;
 
-    await Narrator.sayKey('red.first_press', 1000);
-
-    // 30-second punishment pause with suspension dots
-    const resolved = await _punishmentPause(30000);
-
-    G.inPunishmentPause = false;
-
-    if (resolved === 'red') {
-      // Red pressed again during pause — handled by onRedPressed re-entry
-      return;
+    const lines = Phrases.getRaw('red.first_press');
+    for (const line of lines) {
+      await Narrator.say(line, 1200);
     }
 
-    // Player interacted with another control or timeout expired
+    const resolved = await _punishmentPause(30000);
+    G.inPunishmentPause = false;
+    release();
+
+    if (resolved === 'red') return;
+
     if (resolved === 'timeout') {
       await Narrator.sayKey('red.timeout_resume', 1000);
     } else {
@@ -59,10 +65,13 @@ const Reactions = (() => {
 
   async function _secondPress() {
     _interruptAll();
-    await Narrator.sayKey('red.second_press', 1500);
-    G.phase = 'ended';
-    Narrator.clear();
-    showGameOver('IRREDEEMABLE', G.score);
+
+    const lines = Phrases.getRaw('red.second_press');
+    for (const line of lines) {
+      await Narrator.say(line, 1500);
+    }
+
+    await Finale.endGame('IRREDEEMABLE');
   }
 
   // ---- Punishment pause ----
@@ -78,7 +87,6 @@ const Reactions = (() => {
         dotCount = (dotCount % 3) + 1;
         if (el) el.textContent = '.'.repeat(dotCount);
       }, 2000);
-      G.timers.push(dotInterval);  // won't clear via clearTimeout but that's ok
 
       const timer = setTimeout(() => {
         if (done) return;
@@ -91,7 +99,7 @@ const Reactions = (() => {
 
       G.waitingFor = (action) => {
         if (done) return;
-        if (action === 'red:press' || action.startsWith('red:press')) {
+        if (action === 'red:press') {
           done = true;
           clearInterval(dotInterval);
           clearTimeout(timer);
@@ -99,12 +107,10 @@ const Reactions = (() => {
           resolve('red');
           return;
         }
-        // cage opens during pause: irritated comment, dots continue
         if (action === 'cage:open') {
           Narrator.sayKey('red.cage_open', 800);
           return;
         }
-        // Any other control ends the pause
         done = true;
         clearInterval(dotInterval);
         clearTimeout(timer);
@@ -115,12 +121,6 @@ const Reactions = (() => {
   }
 
   // ---- Helpers ----
-
-  function _interruptNarrator() {
-    // Skip typewriter animation only — do NOT call clearTimers(),
-    // which would destroy task runner timeouts and freeze the game.
-    Narrator.skip();
-  }
 
   function _interruptAll() {
     clearTimers();

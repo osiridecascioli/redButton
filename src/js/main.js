@@ -1,6 +1,7 @@
 // Boot
 Log.init();
 Narrator.init();
+Countdown.init();
 showTitle();
 
 async function startGame() {

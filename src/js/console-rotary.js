@@ -28,6 +28,7 @@ function buildRotarySelector(container) {
     posIdx = idx;
     knob.style.transform = 'rotate(' + ROTARY_ANGLES[ROTARY_POSITIONS[idx]] + 'deg)';
     display.textContent = ROTARY_POSITIONS[idx];
+    G.rotary = ROTARY_POSITIONS[idx];
     Sfx.click();
     addAction('mode:' + ROTARY_POSITIONS[idx]);
     Controls.checkAction('mode:' + ROTARY_POSITIONS[idx]);

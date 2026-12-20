@@ -33,6 +33,7 @@ function buildLEDs(container) {
       dot.classList.toggle('on', states[i]);
       Sfx.click();
       const pattern = states.map(s => s ? '1' : '0').join('');
+      G.leds = pattern;
       addAction('led:' + pattern);
       Controls.checkAction('led:' + pattern);
     });

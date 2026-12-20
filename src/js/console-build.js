@@ -46,6 +46,9 @@ function buildConsole() {
         <div data-control-group="dial"     class="control-group-container" style="display:none"></div>
       </div>
     </div>
+    <div id="progress-bar-track">
+      <div id="progress-bar-fill"></div>
+    </div>
     <div id="status-bar">
       <span id="status-text">SYSTEM READY</span>
       <span>SCORE: <span id="score">0</span></span>
