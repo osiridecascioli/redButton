@@ -1,23 +1,29 @@
-# PROJECT_NAME
+# redB
 
-> One-line description.
+> A short game about NOT pushing the red button.
+
+You are the new operator at Monitoring Station 7B — Sector 4. A sardonic AI narrator will guide you through your console tasks. There is a big red button. You must not press it. You will want to.
 
 ## Play
 
 ```bash
-# How to run the game
 npx serve . -p 8080
 ```
+
+Then open [http://localhost:8080](http://localhost:8080).
 
 ## Structure
 
 ```
 ├── CLAUDE.md       # Project rules for AI-assisted development
+├── index.html      # Entry point
 ├── docs/
 │   ├── design.md   # Implementable spec — the source of truth
 │   ├── notes.md    # Design reasoning, decisions and why
 │   └── backlog.md  # Future ideas, not to implement now
-├── src/            # Game code
+├── src/
+│   ├── css/        # Stylesheets (one per component)
+│   └── js/         # Game logic modules
 ├── test/           # Unit tests
 └── tools/          # Build scripts, simulators, utilities
 ```

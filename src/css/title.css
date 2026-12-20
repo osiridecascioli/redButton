@@ -1,0 +1,44 @@
+#title-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+#title-logo {
+  font-size: 96px;
+  font-weight: bold;
+  color: #555;
+  letter-spacing: -4px;
+}
+
+#title-logo .red {
+  color: #cc0000;
+  text-shadow: 0 0 20px rgba(204, 0, 0, 0.5);
+}
+
+#title-sub {
+  font-size: 14px;
+  color: #444;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+#start-btn {
+  margin-top: 40px;
+  padding: 12px 32px;
+  background: #1a1a1a;
+  color: #888;
+  border: 1px solid #333;
+  font-size: 14px;
+  letter-spacing: 3px;
+  transition: all 0.3s;
+}
+
+#start-btn:hover {
+  background: #222;
+  color: #cc0000;
+  border-color: #cc0000;
+}

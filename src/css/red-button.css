@@ -1,0 +1,100 @@
+#red-button-area {
+  text-align: center;
+  position: relative;
+}
+
+#red-button-cage {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  z-index: 10;
+  transition: all 0.4s;
+  cursor: pointer;
+}
+
+#red-button-cage.closed #cage-lid {
+  background: #2a2a00;
+  border: 2px solid #555;
+  border-radius: 8px 8px 0 0;
+  padding: 6px 8px;
+  font-size: 8px;
+  color: #aa0;
+  letter-spacing: 1px;
+  transform-origin: bottom;
+}
+
+#red-button-cage.open {
+  pointer-events: none;
+}
+
+#red-button-cage.open #cage-lid {
+  background: #2a2a00;
+  border: 2px solid #555;
+  border-radius: 8px 8px 0 0;
+  padding: 6px 8px;
+  font-size: 8px;
+  color: #aa0;
+  letter-spacing: 1px;
+  transform: rotateX(-120deg);
+  opacity: 0.3;
+}
+
+#btn-red {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #cc2222 0%, #880000 70%, #550000 100%);
+  border: 3px solid #440000;
+  box-shadow: 0 4px 15px rgba(200, 0, 0, 0.3), inset 0 -3px 8px rgba(0,0,0,0.5);
+  position: relative;
+  transition: all 0.2s;
+}
+
+#btn-red.disabled {
+  filter: brightness(0.3) saturate(0.3);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+#btn-red:hover:not(.disabled) {
+  box-shadow: 0 4px 30px rgba(255, 0, 0, 0.5), inset 0 -3px 8px rgba(0,0,0,0.5);
+  transform: scale(1.05);
+}
+
+#btn-red:active:not(.disabled) {
+  transform: scale(0.92);
+  box-shadow: 0 2px 10px rgba(255, 0, 0, 0.8), inset 0 3px 8px rgba(0,0,0,0.5);
+}
+
+#red-btn-light {
+  width: 12px;
+  height: 12px;
+  background: #ff0000;
+  border-radius: 50%;
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#btn-red:not(.disabled) #red-btn-light {
+  opacity: 1;
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 5px #f00; opacity: 0.6; }
+  50% { box-shadow: 0 0 20px #f00; opacity: 1; }
+}
+
+#red-button-label {
+  font-size: 11px;
+  color: #cc0000;
+  letter-spacing: 3px;
+  margin-top: 10px;
+  font-weight: bold;
+}
