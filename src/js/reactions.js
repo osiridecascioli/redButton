@@ -3,11 +3,15 @@
 
 const Reactions = (() => {
   let enabled = true;
+  let _processing = false;
+  let _cageProcessing = false;
 
   // ---- Cage interaction ----
 
   async function onCageTouched() {
     if (!enabled || G.phase !== 'playing') return;
+    if (_cageProcessing) return;
+    _cageProcessing = true;
     G.cageOpens++;
 
     const handle = Narrator.interrupt();
@@ -19,12 +23,15 @@ const Reactions = (() => {
     Countdown.start();
     await wait(1500);
     handle.release();
+    _cageProcessing = false;
   }
 
   // ---- Red button press ----
 
   async function onRedPressed() {
     if (!enabled || G.phase !== 'playing') return;
+    if (_processing) return;
+    _processing = true;
 
     G.redPresses++;
     Sfx.bigPress();
@@ -33,17 +40,22 @@ const Reactions = (() => {
     if (G.redPresses >= 2) {
       Countdown.stop();
       await _secondPress();
+      _processing = false;
       return;
     }
 
     Countdown.start();
     await _firstPress();
+    _processing = false;
   }
 
   async function _firstPress() {
     const handle = Narrator.interrupt();
     _interruptAll();
     G.inPunishmentPause = true;
+
+    const btn = document.getElementById('btn-red');
+    if (btn) btn.classList.add('disabled');
 
     const lines = Phrases.getRaw('red.first_press');
     for (const line of lines) {
@@ -54,7 +66,16 @@ const Reactions = (() => {
     G.inPunishmentPause = false;
     handle.release();
 
-    if (resolved === 'red') return;
+    if (resolved === 'red') {
+      // 2nd press happened during punishment — handle it here
+      G.redPresses++;
+      Countdown.stop();
+      await _secondPress();
+      return;
+    }
+
+    // Re-enable button after punishment — one more chance
+    if (btn) btn.classList.remove('disabled');
 
     if (resolved === 'timeout') {
       await Narrator.sayKey('red.timeout_resume', 1000);
@@ -65,13 +86,7 @@ const Reactions = (() => {
 
   async function _secondPress() {
     _interruptAll();
-
-    const lines = Phrases.getRaw('red.second_press');
-    for (const line of lines) {
-      await Narrator.say(line, 1500);
-    }
-
-    await Finale.endGame('IRREDEEMABLE');
+    await RedEnding.run();
   }
 
   // ---- Punishment pause ----

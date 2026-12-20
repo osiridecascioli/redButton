@@ -95,6 +95,20 @@
   box-shadow: 0 0 8px #4a4;
 }
 
+/* Hide panel-main columns when no controls are revealed */
+#controls-left:not(:has(.control-group-container.revealed)),
+#controls-center:not(:has(.control-group-container.revealed)),
+#controls-right:not(:has(.control-group-container.revealed)) {
+  display: none;
+}
+
+/* Hide panel-bottom wrappers when their control is not revealed */
+#lever-area:has(> .control-group-container:not(.revealed)),
+#throttle-area-wrap:has(> .control-group-container:not(.revealed)),
+#dial-area:has(> .control-group-container:not(.revealed)) {
+  display: none;
+}
+
 #status-bar {
   display: flex;
   justify-content: space-between;

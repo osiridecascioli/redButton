@@ -2,6 +2,7 @@
 Log.init();
 Narrator.init();
 Countdown.init();
+DebugLog.init();
 showTitle();
 
 async function startGame() {

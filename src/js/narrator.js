@@ -42,6 +42,10 @@ const Narrator = (() => {
 
     if (text !== '...') Log.add(text, !!instruction);
 
+    if (typeof G !== 'undefined' && G.actionsLog) {
+      G.actionsLog.push({ narrator: text, time: Date.now() });
+    }
+
     if (pause > 0) {
       await wait(pause);
     }

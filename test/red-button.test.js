@@ -63,10 +63,17 @@ global.Phrases = {
   get: (key) => key,
 };
 
-// Minimal Finale stub
+// Minimal Finale stub (kept for story-finale usage)
 global.Finale = {
   endGame: async (type) => {
     global._lastGameOver = { type, score: global.G.score };
+  },
+};
+
+// RedEnding stub — reactions.js delegates _secondPress here
+global.RedEnding = {
+  run: async () => {
+    global._lastGameOver = { type: 'IRREDEEMABLE', score: global.G.score };
   },
 };
 
@@ -128,5 +135,24 @@ describe('Red button state', () => {
     G.phase = 'title';
     await Reactions.onRedPressed();
     assert.equal(G.redPresses, 0);
+  });
+
+  it('reentrant red press is blocked', async () => {
+    // Start first press — will execute fully (setTimeout fires immediately in stubs)
+    const p1 = Reactions.onRedPressed();
+    // Second call while first may still be processing
+    await Reactions.onRedPressed();
+    await p1;
+    assert.equal(G.redPresses, 1, 'only 1 press counted despite reentrant call');
+  });
+
+  it('second press during punishment triggers game over', async () => {
+    // Stubs fire setTimeout immediately, so punishment resolves as 'timeout'
+    // First press: redPresses goes to 1, punishment pause resolves, resume plays
+    await Reactions.onRedPressed();
+    assert.equal(G.redPresses, 1, 'first press registered');
+    // Second press: redPresses goes to 2, _secondPress fires
+    await Reactions.onRedPressed();
+    assert.equal(global._lastGameOver?.type, 'IRREDEEMABLE');
   });
 });
